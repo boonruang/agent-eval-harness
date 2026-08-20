@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "ถ้าใช้ชุดทดลองนี้ รบกวนอ้างอิงตามนี้"
+title: "agent-eval-harness: ชุดวัดความสามารถเชิง agentic ของ LLM ที่รันในเครื่อง บนงาน RAG ภาษาไทย"
+abstract: >-
+  ชุดทดลองที่ให้คะแนนด้วยกฎล้วนโดยไม่มี LLM judge สำหรับวัดว่าโมเดลขนาด
+  ที่ยัดลง VRAM 24 GB ได้ เดิน ReACT loop หลายขั้นบนเอกสารภาษาไทยได้แค่ไหน
+  มาพร้อมฐานความรู้สังเคราะห์ที่ตรึงด้วยแฮช โจทย์ 40 ใบพร้อมเฉลย
+  taxonomy ความล้มเหลว F1-F9 และ trace ดิบที่เล่นซ้ำเทียบทีละไบต์ได้
+type: software
+authors:
+  - family-names: "Seedapunt"
+    given-names: "Boonruang"
+    alias: "boonruang"
+repository-code: "https://github.com/boonruang/agent-eval-harness"
+license: Apache-2.0
+keywords:
+  - agentic
+  - tool-use
+  - retrieval-augmented-generation
+  - thai-nlp
+  - local-llm
+  - benchmark

@@ -1,0 +1,83 @@
+{
+ "condition": "C",
+ "code_rev": "0ba8f5d0cba4",
+ "filtered_code_rev": "0ba8f5d0cba4",
+ "n_runs": 2603,
+ "n_calls": 9599,
+ "n_match": 9599,
+ "per_tool": {
+  "rag_search": {
+   "n": 6317,
+   "ok": 6317
+  },
+  "rag_synthesize": {
+   "n": 868,
+   "ok": 868
+  },
+  "list_documents": {
+   "n": 310,
+   "ok": 310
+  },
+  "list_incidents": {
+   "n": 1346,
+   "ok": 1346
+  },
+  "get_location": {
+   "n": 151,
+   "ok": 151
+  },
+  "get_population": {
+   "n": 190,
+   "ok": 190
+  },
+  "list_datasets": {
+   "n": 163,
+   "ok": 163
+  },
+  "list_sensors": {
+   "n": 60,
+   "ok": 60
+  },
+  "get_weather_forecast": {
+   "n": 62,
+   "ok": 62
+  },
+  "get_budget_line": {
+   "n": 26,
+   "ok": 26
+  },
+  "summarize_document": {
+   "n": 21,
+   "ok": 21
+  },
+  "get_water_level": {
+   "n": 55,
+   "ok": 55
+  },
+  "get_dataset_schema": {
+   "n": 8,
+   "ok": 8
+  },
+  "get_landuse": {
+   "n": 6,
+   "ok": 6
+  },
+  "get_sensor_reading": {
+   "n": 9,
+   "ok": 9
+  },
+  "run_sql": {
+   "n": 2,
+   "ok": 2
+  },
+  "rag_synthesize<|channel|>commentary": {
+   "n": 4,
+   "ok": 4
+  },
+  "list_documents<|channel|>commentary": {
+   "n": 1,
+   "ok": 1
+  }
+ },
+ "strict": false
+}

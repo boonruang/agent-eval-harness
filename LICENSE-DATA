@@ -1,0 +1,14 @@
+ข้อมูลและเอกสารใน repo นี้ (corpus/, cases.jsonl, runs/) เผยแพร่ภายใต้
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+    https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Boonruang Seedapunt
+
+คุณนำไปใช้ ดัดแปลง และเผยแพร่ต่อได้ทั้งเชิงพาณิชย์และไม่ใช่เชิงพาณิชย์
+ขอแค่ให้เครดิตตามที่ระบุใน CITATION.cff และบอกด้วยถ้ามีการดัดแปลง
+
+เอกสาร D1-D9 ทั้งหมดเป็นของสังเคราะห์ เขียนขึ้นเองเพื่อการทดลองนี้โดยเฉพาะ
+ไม่ใช่เอกสารราชการจริง ไม่มีข้อมูลส่วนบุคคล และไม่ได้ดัดแปลงมาจากแหล่งใด
+
+ดู CANARY.md ก่อนนำ cases.jsonl ไปใช้เป็น training data

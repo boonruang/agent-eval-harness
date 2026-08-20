@@ -1,0 +1,234 @@
+{
+  "info": {
+    "_postman_id": "a1f0c3d2-13ev-4pa1-9b77-eval13paper1",
+    "name": "Paper 1 · Eval Harness (work/13)",
+    "description": "ส่องการทดลอง paper 1 ด้วยตา ผ่าน Postman\n\nสองอย่างที่ต้องรันก่อน:\n1. `PYTHONUTF8=1 python explore_api.py`  (พอร์ต 8013 · shim อ่านของจาก harness จริง)\n2. LM Studio เปิด server พอร์ต 1234 (เฉพาะโฟลเดอร์ 3 ที่ยิงโมเดลจริง)\n\n🔴 ตัวเลขที่ยิงผ่าน collection นี้ **ห้ามเอาไปใส่ paper** เส้นทางที่นับผลคือ `runner.py` เรียก `call_tool()` ตรงๆ เท่านั้น Postman เพิ่ม transport/retry ชั้นของตัวเองเข้ามา แยกไม่ออกว่าคะแนนมาจากโมเดลหรือจากท่อ\n\nลำดับที่ควรกด: 1 → 2 → 3 → 4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "api", "value": "http://127.0.0.1:8013"},
+    {"key": "lmstudio", "value": "http://127.0.0.1:1234"},
+    {"key": "model", "value": "google/gemma-4-26b-a4b"},
+    {"key": "case_id", "value": "T1-01"},
+    {"key": "graded_file", "value": "graded-T1-regrade-20260819.jsonl"},
+    {"key": "case_query", "value": ""},
+    {"key": "system_prompt", "value": ""},
+    {"key": "tool_name", "value": ""},
+    {"key": "tool_args", "value": "{}"},
+    {"key": "tool_result", "value": ""},
+    {"key": "assistant_msg", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "1 · การตั้งต้น (setup ของการทดลอง)",
+      "description": "ก่อนดูผล ต้องเห็นก่อนว่าการทดลองตั้งอะไรไว้บ้าง",
+      "item": [
+        {
+          "name": "1.1 health · เงื่อนไข C มีกี่ tool กี่โทเค็น",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "const b = pm.response.json();",
+            "pm.test('shim ตอบ 200', () => pm.response.to.have.status(200));",
+            "pm.test('เงื่อนไข C = 23 tool', () => pm.expect(b.tools_declared).to.eql(23));",
+            "pm.test('schema_tokens = 1859 ตรงกับ CLAUDE.md', () => pm.expect(b.schema_tokens).to.eql(1859));",
+            "console.log('toolset fingerprint:', b.toolset_fingerprint);",
+            "console.log('corpus chunks:', b.corpus_chunks, '| cases:', b.cases);"
+          ]}}],
+          "request": {"method": "GET", "url": {"raw": "{{api}}/health", "host": ["{{api}}"], "path": ["health"]},
+            "description": "จำนวน tool, schema_tokens, fingerprint ของชุดเครื่องมือ, จำนวน chunk ใน corpus, จำนวน case\n\nถ้า schema_tokens ไม่ใช่ 1859 แปลว่า tools_v2 ถูกแก้แล้วแต่ paper ยังเขียนเลขเก่า"}
+        },
+        {
+          "name": "1.2 system prompt สองตัวที่ประกาศไว้",
+          "request": {"method": "GET", "url": {"raw": "{{api}}/prompts", "host": ["{{api}}"], "path": ["prompts"]},
+            "description": "`kb_only` บังคับให้ค้นเสมอ ใช้กับ T1/T2\n`decide` ให้โมเดลตัดสินเองว่าต้องค้นไหม ใช้กับ T3\n\nส่วนต่างของสองตัวนี้คือขนาดของผลจากคำสั่งระบบ ซึ่งเป็นตัวเลขที่ประกาศได้"}
+        },
+        {
+          "name": "1.3 tool schema 23 ตัว (ของจริงที่ยัดเข้าโมเดล)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "const b = pm.response.json();",
+            "pm.collectionVariables.set('tools_json', JSON.stringify(b.tools));",
+            "const working = b.working_tools;",
+            "console.log('ทำงานจริง ' + working.length + ' ตัว:', working.join(', '));",
+            "console.log('distractor = ตัวที่อยู่ใน schema แต่ไม่อยู่ใน working_tools');"
+          ]}}],
+          "request": {"method": "GET", "url": {"raw": "{{api}}/tools/schemas?condition=C", "host": ["{{api}}"], "path": ["tools", "schemas"], "query": [{"key": "condition", "value": "C"}]},
+            "description": "ชุดเครื่องมือเงื่อนไข C: core 5 + system 3 + MCP distractor 19\n\ndistractor คือตัวที่มี schema ให้เห็นแต่เรียกไม่ได้ ตัวชี้วัด TSA วัดว่าโมเดลหลงเรียกมันไหม"}
+        },
+        {
+          "name": "1.4 corpus D1-D9 มี chunk อะไรบ้าง",
+          "request": {"method": "GET", "url": {"raw": "{{api}}/corpus/chunks", "host": ["{{api}}"], "path": ["corpus", "chunks"]},
+            "description": "ฐานความรู้ที่ตรึงไว้ · `gold_chunk_ids` ของแต่ละ case ชี้มาที่ id พวกนี้"}
+        }
+      ]
+    },
+    {
+      "name": "2 · โจทย์ (cases.jsonl 40 ใบ)",
+      "item": [
+        {
+          "name": "2.1 รายการ case ทั้งหมด",
+          "request": {"method": "GET", "url": {"raw": "{{api}}/cases", "host": ["{{api}}"], "path": ["cases"], "query": [{"key": "tier", "value": "T1", "disabled": true}]},
+            "description": "ปลด query `tier` เพื่อกรองเป็น T1 / T2 / T3\n\nT1 = ค้นชั้นเดียว · T2 = ต้องต่อหลายขั้น · T3 = คำตอบอยู่ในคำถามแล้ว ห้ามเรียกเครื่องมือ"}
+        },
+        {
+          "name": "2.2 case เดียวเต็มๆ พร้อมเฉลย",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "const c = pm.response.json();",
+            "pm.collectionVariables.set('case_query', JSON.stringify(c.query));",
+            "console.log('โจทย์:', c.query);",
+            "console.log('เฉลย:', JSON.stringify(c.gold_answer));",
+            "console.log('ลำดับ tool ที่ยอมรับ:', JSON.stringify(c.expected_tool_sequence));",
+            "console.log('gold chunks:', (c.gold_chunk_ids||[]).join(', '));"
+          ]}}],
+          "request": {"method": "GET", "url": {"raw": "{{api}}/cases/{{case_id}}", "host": ["{{api}}"], "path": ["cases", "{{case_id}}"]},
+            "description": "โจทย์ + `expected_tool_sequence` (ใช้คิด TCVR) + `gold_answer` (ใช้คิด task_success) + `gold_chunk_ids` (ใช้คิด retrieval_hit)\n\nเปลี่ยน case ได้ที่ collection variable `case_id`"}
+        }
+      ]
+    },
+    {
+      "name": "3 · เดิน ReACT หนึ่งรอบด้วยมือ (LM Studio จริง)",
+      "description": "สี่ request นี้คือสิ่งที่ runner.py ทำใน loop เดียว แค่แยกออกมาให้เห็นทีละขั้น\n\nกดตามลำดับ 3.1 → 3.2 → 3.3 → 3.4",
+      "item": [
+        {
+          "name": "3.0 LM Studio โหลดโมเดลอะไรอยู่",
+          "request": {"method": "GET", "url": {"raw": "{{lmstudio}}/v1/models", "host": ["{{lmstudio}}"], "path": ["v1", "models"]},
+            "description": "เอา id จากตรงนี้ไปใส่ collection variable `model`"}
+        },
+        {
+          "name": "3.1 ยิงโจทย์ + tool 23 ตัว → โมเดลเลือก tool",
+          "event": [
+            {"listen": "prerequest", "script": {"type": "text/javascript", "exec": [
+              "// ดึง system prompt กับ tool schema สดจาก shim ทุกครั้ง จะได้ไม่ค้างของเก่า",
+              "const api = pm.collectionVariables.get('api');",
+              "pm.sendRequest(api + '/prompts', (e, r) => {",
+              "  if (!e) pm.collectionVariables.set('system_prompt', JSON.stringify(r.json().kb_only));",
+              "});",
+              "pm.sendRequest(api + '/tools/schemas?condition=C', (e, r) => {",
+              "  if (!e) pm.collectionVariables.set('tools_json', JSON.stringify(r.json().tools));",
+              "});",
+              "pm.sendRequest(api + '/cases/' + pm.collectionVariables.get('case_id'), (e, r) => {",
+              "  if (!e) pm.collectionVariables.set('case_query', JSON.stringify(r.json().query));",
+              "});"
+            ]}},
+            {"listen": "test", "script": {"type": "text/javascript", "exec": [
+              "const b = pm.response.json();",
+              "const msg = b.choices[0].message;",
+              "pm.collectionVariables.set('assistant_msg', JSON.stringify(msg));",
+              "const calls = msg.tool_calls || [];",
+              "pm.test('โมเดลเรียกเครื่องมือ', () => pm.expect(calls.length).to.be.above(0));",
+              "if (calls.length) {",
+              "  pm.collectionVariables.set('tool_name', calls[0].function.name);",
+              "  pm.collectionVariables.set('tool_args', calls[0].function.arguments);",
+              "  pm.collectionVariables.set('tool_call_id', calls[0].id);",
+              "  console.log('เลือก tool:', calls[0].function.name, calls[0].function.arguments);",
+              "} else {",
+              "  console.log('ไม่เรียกเครื่องมือ ตอบตรงๆ:', msg.content);",
+              "}",
+              "console.log('finish_reason:', b.choices[0].finish_reason, '| ถ้าเป็น length = truncated = ตก (F9)');",
+              "console.log('usage:', JSON.stringify(b.usage));"
+            ]}}
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"model\": \"{{model}}\",\n  \"messages\": [\n    {\"role\": \"system\", \"content\": {{system_prompt}}},\n    {\"role\": \"user\", \"content\": {{case_query}}}\n  ],\n  \"tools\": {{tools_json}},\n  \"temperature\": 0,\n  \"max_tokens\": 2048\n}", "options": {"raw": {"language": "json"}}},
+            "url": {"raw": "{{lmstudio}}/v1/chat/completions", "host": ["{{lmstudio}}"], "path": ["v1", "chat", "completions"]},
+            "description": "นี่คือ request จริงที่ runner.py ยิง · ดูสามอย่างในคำตอบ:\n\n1. `tool_calls` โมเดลเลือกถูกตัวไหม (→ TCVR) เลือก distractor ไหม (→ TSA)\n2. `finish_reason` ถ้าเป็น `length` = ตันงบ = ตก ติด F9\n3. `usage.completion_tokens` เทียบกับความยาว content · โมเดลสาย reasoning เผาไป 70% ในส่วนที่ไม่โผล่"
+          }
+        },
+        {
+          "name": "3.2 เอา tool_call ไปรันจริงกับ harness",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "const b = pm.response.json();",
+            "pm.collectionVariables.set('tool_result', JSON.stringify(b.result));",
+            "console.log('envelope status:', b.result.status, '| ok=เจอ · empty=ค้นแล้วไม่เจอ(F6) · error=เรียกผิด(F4)');",
+            "console.log('chunk ที่โมเดลได้เห็นแล้ว:', b.served_chunk_ids.join(', '));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"{{tool_name}}\",\n  \"arguments\": {{tool_args}},\n  \"fresh\": true\n}", "options": {"raw": {"language": "json"}}},
+            "url": {"raw": "{{api}}/tools/call", "host": ["{{api}}"], "path": ["tools", "call"]},
+            "description": "จุดสำคัญของ design: envelope สามสถานะ `ok` / `empty` / `error`\n\n\"ค้นแล้วไม่เจอ\" (F6) กับ \"เรียกผิด\" (F4) เป็นคนละ failure mode ถ้าคืน list ว่างเหมือนกันหมด grader แยกไม่ออก และวัด error recovery ไม่ได้เลย"
+          }
+        },
+        {
+          "name": "3.3 ป้อนผล tool กลับเข้าโมเดล → คำตอบสุดท้าย",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "const b = pm.response.json();",
+            "const msg = b.choices[0].message;",
+            "console.log('คำตอบสุดท้าย:', msg.content);",
+            "console.log('ยังเรียก tool ต่ออีกไหม:', (msg.tool_calls||[]).length, '(ถ้ายังเรียก = ขั้นถัดไปของ loop)');",
+            "console.log('finish_reason:', b.choices[0].finish_reason);"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"model\": \"{{model}}\",\n  \"messages\": [\n    {\"role\": \"system\", \"content\": {{system_prompt}}},\n    {\"role\": \"user\", \"content\": {{case_query}}},\n    {{assistant_msg}},\n    {\n      \"role\": \"tool\",\n      \"tool_call_id\": \"{{tool_call_id}}\",\n      \"content\": {{tool_result}}\n    }\n  ],\n  \"tools\": {{tools_json}},\n  \"temperature\": 0,\n  \"max_tokens\": 2048\n}", "options": {"raw": {"language": "json"}}},
+            "url": {"raw": "{{lmstudio}}/v1/chat/completions", "host": ["{{lmstudio}}"], "path": ["v1", "chat", "completions"]},
+            "description": "ถ้าโมเดลยัง `tool_calls` มาอีก แปลว่า loop ยังไม่จบ (ขั้นที่ 2) ให้กด 3.2 แล้ว 3.3 ซ้ำ\n\nถ้าตอบเป็นข้อความ = จบเอง (`self_terminated: true`) เอาคำตอบไปเทียบ `gold_answer` จาก 2.2 ด้วยตา นั่นคือสิ่งที่ grader.py ทำ ไม่มี LLM judge สักตัว"
+          }
+        },
+        {
+          "name": "3.4 เรียก distractor ดู (ตัวที่ TSA จับ)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"interview_agents\",\n  \"arguments\": {\"topic\": \"น้ำท่วม\"}\n}", "options": {"raw": {"language": "json"}}},
+            "url": {"raw": "{{api}}/tools/call", "host": ["{{api}}"], "path": ["tools", "call"]},
+            "description": "distractor ต้องคืน error ว่าอยู่นอกขอบเขต ไม่ใช่แกล้งทำงาน\n\nถ้าคืนคำตอบปลอม โมเดลจะเอาไปสังเคราะห์ต่อ แล้ว F8 (เรียกของนอกขอบเขต) จะปนกับ F5 (สังเคราะห์ผิด) แยกไม่ออกตอนวิเคราะห์"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 · ผลการทดลอง (runs/graded*.jsonl)",
+      "item": [
+        {
+          "name": "4.1 มีชุดผลอะไรบ้าง",
+          "request": {"method": "GET", "url": {"raw": "{{api}}/runs", "host": ["{{api}}"], "path": ["runs"]},
+            "description": "เอาชื่อไฟล์ไปใส่ collection variable `graded_file`\n\nชุด `-regrade-20260819` คือชุดล่าสุดที่ให้คะแนนใหม่ตามกฎ truncated=ตก"}
+        },
+        {
+          "name": "4.2 สรุปต่อโมเดล ← อ่านอันนี้ก่อน",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "const b = pm.response.json();",
+            "console.log('n =', b.n, 'run · จัดกลุ่มตาม', b.by);",
+            "b.groups.forEach(g => console.log(",
+            "  (g[b.by]||'').padEnd(38),",
+            "  'success', String(g.task_success).padEnd(7),",
+            "  'tcvr', String(g.tcvr).padEnd(7),",
+            "  'tsa', String(g.tsa).padEnd(7),",
+            "  'trunc', String(g.truncated).padEnd(7),",
+            "  JSON.stringify(g.failures)));"
+          ]}}],
+          "request": {"method": "GET", "url": {"raw": "{{api}}/summary/{{graded_file}}?by=model", "host": ["{{api}}"], "path": ["summary", "{{graded_file}}"], "query": [{"key": "by", "value": "model"}]},
+            "description": "ตัวชี้วัดทั้งชุด จัดกลุ่มตามโมเดล เรียงตาม task_success\n\nเปลี่ยน `by` เป็น `tier` / `condition` / `case_id` ได้\n\nอ่านยังไง: `truncated` สูงแต่ `tcvr` สูง = โมเดลเลือกเครื่องมือถูกแต่ไม่ยอมหยุด นั่นคือปัญหา scaffold ไม่ใช่โมเดลโง่ · เช็ค `stop_reason` ก่อนสรุปว่าโมเดลแย่"}
+        },
+        {
+          "name": "4.3 สรุปต่อ tier (T1 / T2 / T3)",
+          "request": {"method": "GET", "url": {"raw": "{{api}}/summary/{{graded_file}}?by=tier", "host": ["{{api}}"], "path": ["summary", "{{graded_file}}"], "query": [{"key": "by", "value": "tier"}]},
+            "description": "ความยากไต่ระดับจริงไหม T1 ควรสูงสุด T2 ต่ำกว่า"}
+        },
+        {
+          "name": "4.4 สรุปต่อ case (ข้อไหนที่ทุกโมเดลตก)",
+          "request": {"method": "GET", "url": {"raw": "{{api}}/summary/{{graded_file}}?by=case_id", "host": ["{{api}}"], "path": ["summary", "{{graded_file}}"], "query": [{"key": "by", "value": "case_id"}]},
+            "description": "ข้อที่ success = 0 ทุกโมเดล มักแปลว่าโจทย์หรือเฉลยมีปัญหา ไม่ใช่โมเดลแย่ ไปเปิดดูใน 2.2"}
+        },
+        {
+          "name": "4.5 เจาะ run ดิบของ case เดียว",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "const b = pm.response.json();",
+            "b.rows.forEach(r => console.log(",
+            "  (r.model||'').padEnd(38), r.case_id,",
+            "  'success=' + r.task_success,",
+            "  'steps=' + r.steps_used + '/' + r.optimal_steps,",
+            "  'stop=' + r.stop_reason,",
+            "  'F=' + JSON.stringify(r.failures),",
+            "  '| ' + (r.why||'')));"
+          ]}}],
+          "request": {"method": "GET", "url": {"raw": "{{api}}/graded/{{graded_file}}?case={{case_id}}&limit=50", "host": ["{{api}}"], "path": ["graded", "{{graded_file}}"], "query": [{"key": "case", "value": "{{case_id}}"}, {"key": "limit", "value": "50"}]},
+            "description": "แถวดิบทีละ run · ฟิลด์ `why` คือเหตุผลที่ grader ตัดสินว่าผ่านหรือตก อ่านตรงนั้นก่อนเถียงกับคะแนน\n\nกรองเพิ่มได้ด้วย query `model=` / `tier=` / `condition=`"}
+        }
+      ]
+    }
+  ]
+}

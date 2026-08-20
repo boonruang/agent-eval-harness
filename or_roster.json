@@ -1,0 +1,11 @@
+{
+  "_comment": "precision สูงสุดที่หาได้จริงบน OpenRouter 2026-08-12 · อ่านจาก /models/{id}/endpoints ไม่ใช่เดา · quant ล็อกต่อโมเดล สลับได้แค่ผู้ให้บริการเมื่อโดน 429 · สามตัวล่างหา bf16 ไม่ได้เลย ต้องประกาศเป็นข้อจำกัดในส่วน 4.7",
+  "openai/gpt-oss-20b":             {"quant": "bf16", "providers": ["DeepInfra"]},
+  "google/gemma-4-26b-a4b-it":      {"quant": "bf16", "providers": ["Novita", "NextBit", "Parasail"]},
+  "google/gemma-4-31b-it":          {"quant": "bf16", "providers": ["CoreWeave", "OpenInference", "Venice"]},
+  "z-ai/glm-4.7-flash":             {"quant": "bf16", "providers": ["DeepInfra", "Novita"]},
+  "meta/muse-glimmer-30b":          {"quant": "bf16", "providers": ["DeepInfra"]},
+  "qwen/qwen3.6-27b":               {"quant": "fp8",  "providers": ["SiliconFlow", "Chutes", "DeepInfra"]},
+  "qwen/qwen3.6-35b-a3b":           {"quant": "fp8",  "providers": ["DeepInfra", "Venice", "Parasail", "AkashML"]},
+  "nvidia/nemotron-3-nano-30b-a3b": {"quant": "fp8",  "providers": ["Crusoe"]}
+}

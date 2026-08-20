@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.bak
+.venv/
+venv/
+.env
+
+# trace ดิบที่แตกจาก runs/raw-traces.tar.gz — ตัว tarball ต่างหากที่อยู่ใน repo
+runs/local/
+runs/or-scopefix/
+runs/or-final/
+runs/runs-*.jsonl
+runs/all-*.jsonl
+
+# ผลที่รันเองในเครื่อง ไม่ใช่ของชุดที่ paper อ้าง
+runs/*.log
+figures/

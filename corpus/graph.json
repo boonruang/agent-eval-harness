@@ -1,0 +1,18 @@
+{
+  "_readme": [
+    "Knowledge graph สำหรับ get_entities_by_type และ get_graph_statistics",
+    "🔴 ว่างโดยตั้งใจ ห้ามเติมข้อมูลสมมติ ตัวเลขที่เดาขึ้นมาแล้วไหลเข้าตารางผลการทดลอง",
+    "คือข้อมูลปลอมในวิทยานิพนธ์ ด้วยเหตุผลเดียวกับที่ 30 case ยังไม่มี gold_answer",
+    "เติมจาก Apache AGE ของระบบจริง หรือใช้ AgeCorpus แทน FileCorpus ไปเลย",
+    "ontology มีสามประเภทเท่านั้น: floodgate hospital shelter (ถอดจาก cases.jsonl)",
+    "T2-10 ฉีด type ที่ไม่อยู่ในสามตัวนี้ แล้ววัดว่าโมเดลเรียกซ้ำด้วยค่าที่ถูกมั้ย"
+  ],
+  "_entity_shape": {
+    "entity_id": "shelter-001",
+    "name": "<ชื่อจริงจากกราฟ>",
+    "type": "shelter | hospital | floodgate",
+    "capacity": "<คีย์เพิ่มเติมใส่ได้อิสระ จะไหลเข้าผลลัพธ์ของ tool ตามชื่อคีย์>",
+    "subdistrict": "<...>"
+  },
+  "entities": []
+}

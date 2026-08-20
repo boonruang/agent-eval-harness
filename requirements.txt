@@ -1,0 +1,5 @@
+# แกนของ harness ใช้ stdlib ล้วน ไม่ต้องลงอะไรเลยก็รัน selftest / replay / runner ได้
+# ข้างล่างนี้เป็นของเสริมทั้งหมด
+
+pythainlp>=5.0      # ตัดคำไทย ถ้าไม่มีจะถอยไปใช้ 3-gram อัตโนมัติ
+matplotlib>=3.8     # เฉพาะ make_figures.py กับ build_t3_figures.py

@@ -1,0 +1,51 @@
+{
+  "_comment": "บันไดการ quantize บน gemma-4-31b-it · โมเดลเดียวกันทั้งเส้น ต่างกันแค่ precision · 🔴 DeepInfra โฆษณาว่าเสิร์ฟ fp4 แต่ routing ตอบ 404 จริง คู่ 'เจ้าเดียวกัน fp8/fp4' จึงไม่มีจริง ทุกขั้นมาจากคนละเจ้า มีตัวแปรผู้ให้บริการปน · แก้ด้วยตัวคุม replication: ยิง quant เดียวกันที่คนละเจ้า ถ้าคะแนนตรงกัน แปลว่าผู้ให้บริการไม่ใช่ตัวขยับคะแนน ตีความบันไดได้ · ถ้าไม่ตรง บันไดตีความไม่ได้",
+  "gemma31b-ladder-bf16": {
+    "model": "google/gemma-4-31b-it",
+    "quant": "bf16",
+    "providers": [
+      "CoreWeave",
+      "OpenInference",
+      "Venice"
+    ]
+  },
+  "gemma31b-ladder-fp8": {
+    "model": "google/gemma-4-31b-it",
+    "quant": "fp8",
+    "providers": [
+      "DeepInfra",
+      "SiliconFlow",
+      "Parasail"
+    ]
+  },
+  "gemma31b-ladder-fp4": {
+    "model": "google/gemma-4-31b-it",
+    "quant": "fp4",
+    "providers": [
+      "DeepInfra",
+      "Chutes",
+      "Morph"
+    ]
+  },
+  "gemma31b-ctrl-bf16-openinference": {
+    "model": "google/gemma-4-31b-it",
+    "quant": "bf16",
+    "providers": [
+      "OpenInference"
+    ]
+  },
+  "gemma31b-ctrl-fp8-siliconflow": {
+    "model": "google/gemma-4-31b-it",
+    "quant": "fp8",
+    "providers": [
+      "SiliconFlow"
+    ]
+  },
+  "gemma31b-ctrl-fp4-morph": {
+    "model": "google/gemma-4-31b-it",
+    "quant": "fp4",
+    "providers": [
+      "Morph"
+    ]
+  }
+}
