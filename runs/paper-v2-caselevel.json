@@ -1,0 +1,148 @@
+{
+  "bootstrap": 10000,
+  "seed": 20261127,
+  "pairs": [
+    {
+      "a": "Gemma 4 26B-A4B",
+      "b": "Qwen3.6-35B-A3B",
+      "cases": 40,
+      "only_a": 3,
+      "only_b": 1,
+      "p": 0.625,
+      "diff_pts": 5.0,
+      "ci_pts": [
+        -2.5,
+        14.2
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "a": "Gemma 4 26B-A4B",
+      "b": "GLM-4.7-Flash",
+      "cases": 40,
+      "only_a": 4,
+      "only_b": 2,
+      "p": 0.6875,
+      "diff_pts": 6.7,
+      "ci_pts": [
+        -3.3,
+        16.7
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "a": "Gemma 4 26B-A4B",
+      "b": "Qwen3.6-27B",
+      "cases": 40,
+      "only_a": 1,
+      "only_b": 0,
+      "p": 1.0,
+      "diff_pts": 2.5,
+      "ci_pts": [
+        -0.8,
+        7.5
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "a": "Gemma 4 26B-A4B",
+      "b": "Gemma 4 31B",
+      "cases": 40,
+      "only_a": 1,
+      "only_b": 0,
+      "p": 1.0,
+      "diff_pts": 1.7,
+      "ci_pts": [
+        -3.3,
+        7.5
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "a": "Qwen3.6-27B",
+      "b": "Gemma 4 31B",
+      "cases": 40,
+      "only_a": 1,
+      "only_b": 1,
+      "p": 1.0,
+      "diff_pts": -0.8,
+      "ci_pts": [
+        -8.3,
+        6.7
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "a": "Qwen3.6-27B",
+      "b": "Qwen3.6-35B-A3B",
+      "cases": 40,
+      "only_a": 2,
+      "only_b": 1,
+      "p": 1.0,
+      "diff_pts": 2.5,
+      "ci_pts": [
+        -5.0,
+        10.0
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "a": "Qwen3.6-27B",
+      "b": "GLM-4.7-Flash",
+      "cases": 40,
+      "only_a": 3,
+      "only_b": 2,
+      "p": 1.0,
+      "diff_pts": 4.2,
+      "ci_pts": [
+        -6.7,
+        15.0
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "a": "Gemma 4 31B",
+      "b": "Qwen3.6-35B-A3B",
+      "cases": 40,
+      "only_a": 3,
+      "only_b": 2,
+      "p": 1.0,
+      "diff_pts": 3.3,
+      "ci_pts": [
+        -6.7,
+        13.3
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "a": "Gemma 4 31B",
+      "b": "GLM-4.7-Flash",
+      "cases": 40,
+      "only_a": 4,
+      "only_b": 3,
+      "p": 1.0,
+      "diff_pts": 5.0,
+      "ci_pts": [
+        -7.5,
+        18.3
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "a": "Qwen3.6-35B-A3B",
+      "b": "GLM-4.7-Flash",
+      "cases": 40,
+      "only_a": 3,
+      "only_b": 3,
+      "p": 1.0,
+      "diff_pts": 1.7,
+      "ci_pts": [
+        -10.0,
+        13.3
+      ],
+      "p_holm": 1.0
+    }
+  ],
+  "max_abs_ci_bound_pts": 18.3,
+  "min_p_holm": 1.0
+}

@@ -1,0 +1,795 @@
+{
+ "n_runs": 1320,
+ "models": {
+  "google/gemma-4-26b-a4b": {
+   "name": "Gemma 4 26B-A4B",
+   "arch": "MoE",
+   "quant": "Q4_K_M",
+   "floor": false,
+   "scored": 120,
+   "success": 0.6,
+   "ci": [
+    0.5105585981828253,
+    0.6832373476059888
+   ],
+   "tier": {
+    "T1": 0.8055555555555556,
+    "T2": 0.46296296296296297,
+    "T3": 0.6
+   },
+   "tcvr": 0.8871806298276886,
+   "decode_tps": 37.94,
+   "vram_gb": 18.71630859375,
+   "hit_step_limit": 0.041666666666666664,
+   "failed": 48,
+   "cause": {
+    "not_finished": 0.10416666666666667,
+    "bad_call": 0.0,
+    "wrong_retrieval": 0.4375,
+    "wrong_synthesis": 0.2916666666666667,
+    "unneeded_call": 0.16666666666666666,
+    "other": 0.0
+   },
+   "transport_errors": 0,
+   "pass3": 0.55,
+   "pass3_cases": 40,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 936.375,
+   "gpu0_gb": 10.57568359375,
+   "gpu1_gb": 8.140625,
+   "t2_self_term": 0.9629629629629629,
+   "t2_self_term_n": 54,
+   "t2_oversearch": 0.3488372093023256,
+   "t2_f7a": 0,
+   "t2_f7b": 3,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 7,
+     "wrong_retrieval": 4,
+     "wrong_synthesis": 3
+    },
+    "T2": {
+     "failed": 29,
+     "wrong_retrieval": 16,
+     "wrong_synthesis": 11,
+     "not_finished": 2
+    },
+    "T3": {
+     "failed": 12,
+     "not_finished": 3,
+     "wrong_retrieval": 1,
+     "unneeded_call": 8
+    }
+   }
+  },
+  "google/gemma-4-31b-qat": {
+   "name": "Gemma 4 31B",
+   "arch": "Dense",
+   "quant": "QAT Q4_0",
+   "floor": false,
+   "scored": 120,
+   "success": 0.5833333333333334,
+   "ci": [
+    0.49387868684398173,
+    0.6676179346466968
+   ],
+   "tier": {
+    "T1": 0.75,
+    "T2": 0.46296296296296297,
+    "T3": 0.6
+   },
+   "tcvr": 0.9546293970972808,
+   "decode_tps": 12.184999999999999,
+   "vram_gb": 20.7900390625,
+   "hit_step_limit": 0.041666666666666664,
+   "failed": 50,
+   "cause": {
+    "not_finished": 0.16,
+    "bad_call": 0.0,
+    "wrong_retrieval": 0.22,
+    "wrong_synthesis": 0.44,
+    "unneeded_call": 0.18,
+    "other": 0.0
+   },
+   "transport_errors": 0,
+   "pass3": 0.575,
+   "pass3_cases": 40,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 1109.9583333333333,
+   "gpu0_gb": 11.1904296875,
+   "gpu1_gb": 9.599609375,
+   "t2_self_term": 0.9056603773584906,
+   "t2_self_term_n": 53,
+   "t2_oversearch": 1.7142857142857142,
+   "t2_f7a": 0,
+   "t2_f7b": 7,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 9,
+     "wrong_synthesis": 9
+    },
+    "T2": {
+     "failed": 29,
+     "wrong_synthesis": 13,
+     "wrong_retrieval": 8,
+     "not_finished": 8
+    },
+    "T3": {
+     "failed": 12,
+     "unneeded_call": 9,
+     "wrong_retrieval": 3
+    }
+   }
+  },
+  "qwen/qwen3.6-27b": {
+   "name": "Qwen3.6-27B",
+   "arch": "Dense",
+   "quant": "Q4_K_M",
+   "floor": false,
+   "scored": 118,
+   "success": 0.5847457627118644,
+   "ci": [
+    0.4945348394767576,
+    0.6696127094720415
+   ],
+   "tier": {
+    "T1": 0.75,
+    "T2": 0.46153846153846156,
+    "T3": 0.6
+   },
+   "tcvr": 0.975,
+   "decode_tps": 15.18,
+   "vram_gb": 18.271484375,
+   "hit_step_limit": 0.05084745762711865,
+   "failed": 49,
+   "cause": {
+    "not_finished": 0.20408163265306123,
+    "bad_call": 0.0,
+    "wrong_retrieval": 0.061224489795918366,
+    "wrong_synthesis": 0.5510204081632653,
+    "unneeded_call": 0.1836734693877551,
+    "other": 0.0
+   },
+   "transport_errors": 2,
+   "pass3": 0.5897435897435898,
+   "pass3_cases": 39,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 1008.1525423728814,
+   "gpu0_gb": 9.83984375,
+   "gpu1_gb": 8.431640625,
+   "t2_self_term": 0.9411764705882353,
+   "t2_self_term_n": 51,
+   "t2_oversearch": 1.2777777777777777,
+   "t2_f7a": 3,
+   "t2_f7b": 3,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 9,
+     "wrong_synthesis": 6,
+     "not_finished": 3
+    },
+    "T2": {
+     "failed": 28,
+     "not_finished": 7,
+     "wrong_synthesis": 21
+    },
+    "T3": {
+     "failed": 12,
+     "unneeded_call": 9,
+     "wrong_retrieval": 3
+    }
+   }
+  },
+  "qwen3.6-35b-a3b": {
+   "name": "Qwen3.6-35B-A3B",
+   "arch": "MoE",
+   "quant": "IQ3 (3.55 bpw)",
+   "floor": false,
+   "scored": 120,
+   "success": 0.55,
+   "ci": [
+    0.46081381811060756,
+    0.6360841547837995
+   ],
+   "tier": {
+    "T1": 0.6666666666666666,
+    "T2": 0.5,
+    "T3": 0.5
+   },
+   "tcvr": 0.9811904761904762,
+   "decode_tps": 38.8,
+   "vram_gb": 17.36328125,
+   "hit_step_limit": 0.2,
+   "failed": 54,
+   "cause": {
+    "not_finished": 0.4444444444444444,
+    "bad_call": 0.0,
+    "wrong_retrieval": 0.05555555555555555,
+    "wrong_synthesis": 0.3333333333333333,
+    "unneeded_call": 0.16666666666666666,
+    "other": 0.0
+   },
+   "transport_errors": 0,
+   "pass3": 0.55,
+   "pass3_cases": 40,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 819.325,
+   "gpu0_gb": 10.17578125,
+   "gpu1_gb": 7.1875,
+   "t2_self_term": 0.8333333333333334,
+   "t2_self_term_n": 54,
+   "t2_oversearch": 2.3529411764705883,
+   "t2_f7a": 3,
+   "t2_f7b": 6,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 12,
+     "not_finished": 9,
+     "wrong_synthesis": 3
+    },
+    "T2": {
+     "failed": 27,
+     "not_finished": 9,
+     "wrong_synthesis": 15,
+     "wrong_retrieval": 3
+    },
+    "T3": {
+     "failed": 15,
+     "unneeded_call": 9,
+     "not_finished": 6
+    }
+   }
+  },
+  "zai-org/glm-4.7-flash": {
+   "name": "GLM-4.7-Flash",
+   "arch": "MoE",
+   "quant": "Q4_K_M",
+   "floor": false,
+   "scored": 118,
+   "success": 0.5254237288135594,
+   "ci": [
+    0.43595066970567825,
+    0.6132935949789615
+   ],
+   "tier": {
+    "T1": 0.6944444444444444,
+    "T2": 0.36538461538461536,
+    "T3": 0.6
+   },
+   "tcvr": 0.9648148148148148,
+   "decode_tps": 18.740000000000002,
+   "vram_gb": 18.74072265625,
+   "hit_step_limit": 0.11016949152542373,
+   "failed": 56,
+   "cause": {
+    "not_finished": 0.23214285714285715,
+    "bad_call": 0.017857142857142856,
+    "wrong_retrieval": 0.03571428571428571,
+    "wrong_synthesis": 0.5892857142857143,
+    "unneeded_call": 0.125,
+    "other": 0.0
+   },
+   "transport_errors": 2,
+   "pass3": 0.46153846153846156,
+   "pass3_cases": 39,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 909.4152542372881,
+   "gpu0_gb": 9.98486328125,
+   "gpu1_gb": 8.755859375,
+   "t2_self_term": 0.9615384615384616,
+   "t2_self_term_n": 52,
+   "t2_oversearch": 0.9807692307692307,
+   "t2_f7a": 0,
+   "t2_f7b": 4,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 11,
+     "wrong_synthesis": 4,
+     "bad_call": 1,
+     "not_finished": 6
+    },
+    "T2": {
+     "failed": 33,
+     "wrong_synthesis": 29,
+     "wrong_retrieval": 2,
+     "not_finished": 2
+    },
+    "T3": {
+     "failed": 12,
+     "unneeded_call": 7,
+     "not_finished": 5
+    }
+   }
+  },
+  "nvidia/nemotron-3-nano": {
+   "name": "Nemotron 3 Nano",
+   "arch": "Hybrid MoE",
+   "quant": "Q3_K_L (5.26 bpw)",
+   "floor": false,
+   "scored": 120,
+   "success": 0.3,
+   "ci": [
+    0.22525501338672319,
+    0.38715309503564865
+   ],
+   "tier": {
+    "T1": 0.4166666666666667,
+    "T2": 0.1111111111111111,
+    "T3": 0.5
+   },
+   "tcvr": 0.9632312925170068,
+   "decode_tps": 68.19,
+   "vram_gb": 20.7373046875,
+   "hit_step_limit": 0.275,
+   "failed": 84,
+   "cause": {
+    "not_finished": 0.5357142857142857,
+    "bad_call": 0.0,
+    "wrong_retrieval": 0.10714285714285714,
+    "wrong_synthesis": 0.35714285714285715,
+    "unneeded_call": 0.0,
+    "other": 0.0
+   },
+   "transport_errors": 0,
+   "pass3": 0.3,
+   "pass3_cases": 40,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 4399.025,
+   "gpu0_gb": 10.2548828125,
+   "gpu1_gb": 10.482421875,
+   "t2_self_term": 0.6428571428571429,
+   "t2_self_term_n": 42,
+   "t2_oversearch": 1.6153846153846154,
+   "t2_f7a": 3,
+   "t2_f7b": 18,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 21,
+     "wrong_synthesis": 15,
+     "not_finished": 3,
+     "wrong_retrieval": 3
+    },
+    "T2": {
+     "failed": 48,
+     "wrong_synthesis": 15,
+     "wrong_retrieval": 6,
+     "not_finished": 27
+    },
+    "T3": {
+     "failed": 15,
+     "not_finished": 15
+    }
+   }
+  },
+  "openai/gpt-oss-20b": {
+   "name": "gpt-oss-20B",
+   "arch": "MoE",
+   "quant": "MXFP4",
+   "floor": false,
+   "scored": 120,
+   "success": 0.2,
+   "ci": [
+    0.13824380919983048,
+    0.2803683534337273
+   ],
+   "tier": {
+    "T1": 0.3333333333333333,
+    "T2": 0.0,
+    "T3": 0.4
+   },
+   "tcvr": 0.9428571428571428,
+   "decode_tps": 47.730000000000004,
+   "vram_gb": 12.515625,
+   "hit_step_limit": 0.0,
+   "failed": 96,
+   "cause": {
+    "not_finished": 0.03125,
+    "bad_call": 0.0,
+    "wrong_retrieval": 0.21875,
+    "wrong_synthesis": 0.59375,
+    "unneeded_call": 0.125,
+    "other": 0.03125
+   },
+   "transport_errors": 0,
+   "pass3": 0.2,
+   "pass3_cases": 40,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 61.6,
+   "gpu0_gb": 6.822265625,
+   "gpu1_gb": 5.693359375,
+   "t2_self_term": 1.0,
+   "t2_self_term_n": 54,
+   "t2_oversearch": 0.5151515151515151,
+   "t2_f7a": 0,
+   "t2_f7b": 3,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 24,
+     "wrong_synthesis": 24
+    },
+    "T2": {
+     "failed": 54,
+     "wrong_retrieval": 18,
+     "wrong_synthesis": 33,
+     "not_finished": 3
+    },
+    "T3": {
+     "failed": 18,
+     "other": 3,
+     "unneeded_call": 12,
+     "wrong_retrieval": 3
+    }
+   }
+  },
+  "meta/muse-glimmer": {
+   "name": "Muse Glimmer 30B",
+   "arch": "Dense",
+   "quant": "Q4_K_M",
+   "floor": false,
+   "scored": 112,
+   "success": 0.2857142857142857,
+   "ci": [
+    0.21024717263298542,
+    0.3753939096725075
+   ],
+   "tier": {
+    "T1": 0.4722222222222222,
+    "T2": 0.0,
+    "T3": 0.5
+   },
+   "tcvr": 0.9880829651448209,
+   "decode_tps": 8.24,
+   "vram_gb": 18.1337890625,
+   "hit_step_limit": 0.6607142857142857,
+   "failed": 80,
+   "cause": {
+    "not_finished": 0.975,
+    "bad_call": 0.0,
+    "wrong_retrieval": 0.0,
+    "wrong_synthesis": 0.025,
+    "unneeded_call": 0.0,
+    "other": 0.0
+   },
+   "transport_errors": 8,
+   "pass3": 0.2777777777777778,
+   "pass3_cases": 36,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 1208.544642857143,
+   "gpu0_gb": 9.9755859375,
+   "gpu1_gb": 8.158203125,
+   "t2_self_term": 0.0,
+   "t2_self_term_n": 42,
+   "t2_oversearch": 7.722222222222222,
+   "t2_f7a": 9,
+   "t2_f7b": 33,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 19,
+     "not_finished": 17,
+     "wrong_synthesis": 2
+    },
+    "T2": {
+     "failed": 46,
+     "not_finished": 46
+    },
+    "T3": {
+     "failed": 15,
+     "not_finished": 15
+    }
+   }
+  },
+  "gemma-4-e4b-it": {
+   "name": "Gemma 4 E4B",
+   "arch": "Dense",
+   "quant": "Q4_K_M",
+   "floor": false,
+   "scored": 120,
+   "success": 0.425,
+   "ci": [
+    0.34022892313997877,
+    0.5144241175184108
+   ],
+   "tier": {
+    "T1": 0.6111111111111112,
+    "T2": 0.25925925925925924,
+    "T3": 0.5
+   },
+   "tcvr": 0.9597701149425287,
+   "decode_tps": 29.58,
+   "vram_gb": 5.720703125,
+   "hit_step_limit": 0.0,
+   "failed": 69,
+   "cause": {
+    "not_finished": 0.014492753623188406,
+    "bad_call": 0.2463768115942029,
+    "wrong_retrieval": 0.15942028985507245,
+    "wrong_synthesis": 0.391304347826087,
+    "unneeded_call": 0.17391304347826086,
+    "other": 0.014492753623188406
+   },
+   "transport_errors": 0,
+   "pass3": 0.4,
+   "pass3_cases": 40,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 862.7833333333333,
+   "gpu0_gb": 3.748046875,
+   "gpu1_gb": 1.97265625,
+   "t2_self_term": 1.0,
+   "t2_self_term_n": 54,
+   "t2_oversearch": 0.2857142857142857,
+   "t2_f7a": 0,
+   "t2_f7b": 0,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 14,
+     "wrong_synthesis": 9,
+     "bad_call": 2,
+     "wrong_retrieval": 3
+    },
+    "T2": {
+     "failed": 40,
+     "bad_call": 15,
+     "wrong_synthesis": 18,
+     "wrong_retrieval": 7
+    },
+    "T3": {
+     "failed": 15,
+     "unneeded_call": 12,
+     "not_finished": 1,
+     "wrong_retrieval": 1,
+     "other": 1
+    }
+   }
+  },
+  "pathumma-thaillm-8b-think-3.0.0": {
+   "name": "Pathumma 8B",
+   "arch": "Dense",
+   "quant": "Q4_K_M",
+   "floor": false,
+   "scored": 116,
+   "success": 0.20689655172413793,
+   "ci": [
+    0.14316009603424576,
+    0.2894242486340497
+   ],
+   "tier": {
+    "T1": 0.19444444444444445,
+    "T2": 0.04,
+    "T3": 0.5
+   },
+   "tcvr": 0.8631590631590632,
+   "decode_tps": 45.144999999999996,
+   "vram_gb": 7.9169921875,
+   "hit_step_limit": 0.25862068965517243,
+   "failed": 92,
+   "cause": {
+    "not_finished": 0.44565217391304346,
+    "bad_call": 0.06521739130434782,
+    "wrong_retrieval": 0.25,
+    "wrong_synthesis": 0.17391304347826086,
+    "unneeded_call": 0.043478260869565216,
+    "other": 0.021739130434782608
+   },
+   "transport_errors": 4,
+   "pass3": 0.15789473684210525,
+   "pass3_cases": 38,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 0,
+   "gpu0_gb": 4.2431640625,
+   "gpu1_gb": 3.673828125,
+   "t2_self_term": 0.7291666666666666,
+   "t2_self_term_n": 48,
+   "t2_oversearch": 0.8947368421052632,
+   "t2_f7a": 0,
+   "t2_f7b": 17,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 29,
+     "wrong_retrieval": 8,
+     "not_finished": 13,
+     "bad_call": 2,
+     "wrong_synthesis": 6
+    },
+    "T2": {
+     "failed": 48,
+     "bad_call": 4,
+     "wrong_retrieval": 14,
+     "not_finished": 20,
+     "wrong_synthesis": 10
+    },
+    "T3": {
+     "failed": 15,
+     "other": 2,
+     "not_finished": 8,
+     "unneeded_call": 4,
+     "wrong_retrieval": 1
+    }
+   }
+  },
+  "minicpm5-1b": {
+   "name": "MiniCPM5 1B",
+   "arch": "Dense",
+   "quant": "Q8_0",
+   "floor": true,
+   "scored": 119,
+   "success": 0.04201680672268908,
+   "ci": [
+    0.018078207847971574,
+    0.0946002333315637
+   ],
+   "tier": {
+    "T1": 0.0,
+    "T2": 0.0,
+    "T3": 0.16666666666666666
+   },
+   "tcvr": 0.581024531024531,
+   "decode_tps": 59.36,
+   "vram_gb": 2.2373046875,
+   "hit_step_limit": 0.33613445378151263,
+   "failed": 114,
+   "cause": {
+    "not_finished": 0.4824561403508772,
+    "bad_call": 0.41228070175438597,
+    "wrong_retrieval": 0.03508771929824561,
+    "wrong_synthesis": 0.0,
+    "unneeded_call": 0.017543859649122806,
+    "other": 0.05263157894736842
+   },
+   "transport_errors": 1,
+   "pass3": 0.02564102564102564,
+   "pass3_cases": 39,
+   "parse_ok": 1.0,
+   "reasoning_tokens": 1247.1008403361345,
+   "gpu0_gb": 1.4599609375,
+   "gpu1_gb": 0.77734375,
+   "t2_self_term": 0.5833333333333334,
+   "t2_self_term_n": 48,
+   "t2_oversearch": null,
+   "t2_f7a": 0,
+   "t2_f7b": 24,
+   "cause_by_tier": {
+    "T1": {
+     "failed": 36,
+     "not_finished": 13,
+     "wrong_retrieval": 3,
+     "bad_call": 20
+    },
+    "T2": {
+     "failed": 53,
+     "bad_call": 24,
+     "not_finished": 28,
+     "wrong_retrieval": 1
+    },
+    "T3": {
+     "failed": 25,
+     "not_finished": 14,
+     "other": 6,
+     "bad_call": 3,
+     "unneeded_call": 2
+    }
+   }
+  }
+ },
+ "transport_errors": 17,
+ "scored_runs": 1303,
+ "ranking": [
+  "google/gemma-4-26b-a4b",
+  "qwen/qwen3.6-27b",
+  "google/gemma-4-31b-qat",
+  "qwen3.6-35b-a3b",
+  "zai-org/glm-4.7-flash",
+  "gemma-4-e4b-it",
+  "nvidia/nemotron-3-nano",
+  "meta/muse-glimmer",
+  "pathumma-thaillm-8b-think-3.0.0",
+  "openai/gpt-oss-20b"
+ ],
+ "top5": [
+  "google/gemma-4-26b-a4b",
+  "qwen/qwen3.6-27b",
+  "google/gemma-4-31b-qat",
+  "qwen3.6-35b-a3b",
+  "zai-org/glm-4.7-flash"
+ ],
+ "top5_pairs": [
+  {
+   "a": "google/gemma-4-26b-a4b",
+   "b": "zai-org/glm-4.7-flash",
+   "a_only": 13,
+   "b_only": 5,
+   "n": 118,
+   "p": 0.09625244140625,
+   "p_holm": 0.9625244140625
+  },
+  {
+   "a": "qwen/qwen3.6-27b",
+   "b": "zai-org/glm-4.7-flash",
+   "a_only": 11,
+   "b_only": 4,
+   "n": 116,
+   "p": 0.11846923828125,
+   "p_holm": 1.0
+  },
+  {
+   "a": "google/gemma-4-26b-a4b",
+   "b": "qwen3.6-35b-a3b",
+   "a_only": 9,
+   "b_only": 3,
+   "n": 120,
+   "p": 0.14599609375,
+   "p_holm": 1.0
+  },
+  {
+   "a": "google/gemma-4-31b-qat",
+   "b": "zai-org/glm-4.7-flash",
+   "a_only": 15,
+   "b_only": 9,
+   "n": 118,
+   "p": 0.30745625495910645,
+   "p_holm": 1.0
+  },
+  {
+   "a": "google/gemma-4-31b-qat",
+   "b": "qwen3.6-35b-a3b",
+   "a_only": 9,
+   "b_only": 5,
+   "n": 120,
+   "p": 0.4239501953125,
+   "p_holm": 1.0
+  },
+  {
+   "a": "qwen/qwen3.6-27b",
+   "b": "qwen3.6-35b-a3b",
+   "a_only": 6,
+   "b_only": 3,
+   "n": 118,
+   "p": 0.5078125,
+   "p_holm": 1.0
+  },
+  {
+   "a": "google/gemma-4-26b-a4b",
+   "b": "qwen/qwen3.6-27b",
+   "a_only": 3,
+   "b_only": 1,
+   "n": 118,
+   "p": 0.625,
+   "p_holm": 1.0
+  },
+  {
+   "a": "google/gemma-4-26b-a4b",
+   "b": "google/gemma-4-31b-qat",
+   "a_only": 5,
+   "b_only": 3,
+   "n": 120,
+   "p": 0.7265625,
+   "p_holm": 1.0
+  },
+  {
+   "a": "qwen3.6-35b-a3b",
+   "b": "zai-org/glm-4.7-flash",
+   "a_only": 11,
+   "b_only": 9,
+   "n": 118,
+   "p": 0.8238029479980469,
+   "p_holm": 1.0
+  },
+  {
+   "a": "qwen/qwen3.6-27b",
+   "b": "google/gemma-4-31b-qat",
+   "a_only": 3,
+   "b_only": 4,
+   "n": 118,
+   "p": 1.0,
+   "p_holm": 1.0
+  }
+ ],
+ "top5_min_p_holm": 0.9625244140625,
+ "top5_success_range": [
+  0.5254237288135594,
+  0.6
+ ],
+ "top5_tps_range": [
+  12.184999999999999,
+  38.8
+ ]
+}
